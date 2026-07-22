@@ -59,6 +59,33 @@
             </select>
           </div>
           <div class="actions">
+            <div
+              class="view-switcher"
+              role="tablist"
+              aria-label="Workspace views"
+            >
+              <button
+                class="view-tab is-active"
+                type="button"
+                data-view-target="planner-view"
+              >
+                Planner
+              </button>
+              <button
+                class="view-tab"
+                type="button"
+                data-view-target="daily-log-view"
+              >
+                Daily Log
+              </button>
+              <button
+                class="view-tab"
+                type="button"
+                data-view-target="error-log-view"
+              >
+                Week Error Log
+              </button>
+            </div>
             <button id="theme-toggle" title="Toggle Dark Mode">🌙</button>
             <button id="export-btn" title="Export JSON">📥 Export</button>
             <label for="import-file" class="btn" title="Import JSON"
@@ -76,25 +103,177 @@
           </div>
         </header>
 
-        <div class="dashboard-stats">
-          <div class="stat-card highlight">
-            <h3>Today's Progress</h3>
-            <div class="progress-bar-bg">
-              <div id="today-bar" class="progress-bar-fill"></div>
+        <section id="planner-view" class="view-panel">
+          <div class="dashboard-stats">
+            <div class="stat-card highlight">
+              <h3>Today's Progress</h3>
+              <div class="progress-bar-bg">
+                <div id="today-bar" class="progress-bar-fill"></div>
+              </div>
+              <p id="today-text">0 / 0 Complete</p>
             </div>
-            <p id="today-text">0 / 0 Complete</p>
+            <div class="stat-card">
+              <h3>Completed Tasks</h3>
+              <p id="completed-total" class="large-stat">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Pending Tasks</h3>
+              <p id="pending-total" class="large-stat">0</p>
+            </div>
           </div>
-          <div class="stat-card">
-            <h3>Completed Tasks</h3>
-            <p id="completed-total" class="large-stat">0</p>
-          </div>
-          <div class="stat-card">
-            <h3>Pending Tasks</h3>
-            <p id="pending-total" class="large-stat">0</p>
-          </div>
-        </div>
+          <div id="calendar-container"></div>
+        </section>
 
-        <div id="calendar-container"></div>
+        <section id="daily-log-view" class="view-panel is-hidden">
+          <div class="log-shell">
+            <div class="log-hero">
+              <p class="eyebrow">Daily log</p>
+              <h3>Capture what you actually studied</h3>
+              <p>
+                Record the focus, what you finished, where you got stuck, and
+                the next concrete move.
+              </p>
+            </div>
+
+            <form id="daily-log-form" class="log-form">
+              <label class="field-group">
+                <span>Date</span>
+                <input type="date" id="daily-log-date" />
+              </label>
+              <label class="field-group">
+                <span>Main focus</span>
+                <input
+                  type="text"
+                  id="daily-log-focus"
+                  placeholder="Example: QA ratios drill + 1 RC"
+                />
+              </label>
+              <label class="field-group field-group-wide">
+                <span>What I did</span>
+                <textarea
+                  id="daily-log-done"
+                  rows="4"
+                  placeholder="Write the actual tasks, pages, sets, mock review, and time spent."
+                ></textarea>
+              </label>
+              <label class="field-group field-group-wide">
+                <span>Mistakes / confusion</span>
+                <textarea
+                  id="daily-log-mistakes"
+                  rows="4"
+                  placeholder="List the errors, traps, or topics that slowed you down."
+                ></textarea>
+              </label>
+              <label class="field-group field-group-wide">
+                <span>Next step</span>
+                <textarea
+                  id="daily-log-next"
+                  rows="4"
+                  placeholder="Write the first thing to do next session."
+                ></textarea>
+              </label>
+              <label class="field-group">
+                <span>Energy / focus</span>
+                <select id="daily-log-energy">
+                  <option value="1">1 - Very low</option>
+                  <option value="2">2 - Low</option>
+                  <option value="3" selected>3 - Okay</option>
+                  <option value="4">4 - Strong</option>
+                  <option value="5">5 - Sharp</option>
+                </select>
+              </label>
+              <button type="submit" class="btn btn-primary">
+                Save daily log
+              </button>
+            </form>
+
+            <div class="log-list-header">
+              <h4>Recent logs</h4>
+              <p>Keep the record honest and specific.</p>
+            </div>
+            <div id="daily-log-list" class="log-list"></div>
+          </div>
+        </section>
+
+        <section id="error-log-view" class="view-panel is-hidden">
+          <div class="log-shell">
+            <div class="log-hero">
+              <p class="eyebrow">Week error log</p>
+              <h3>Track mistakes by week and fix the pattern</h3>
+              <p>
+                Capture the question, the reason it went wrong, and the rule you
+                will use next time.
+              </p>
+            </div>
+
+            <form id="error-log-form" class="log-form">
+              <label class="field-group">
+                <span>Week</span>
+                <select id="error-log-week"></select>
+              </label>
+              <label class="field-group">
+                <span>Date</span>
+                <input type="date" id="error-log-date" />
+              </label>
+              <label class="field-group">
+                <span>Subject</span>
+                <input
+                  type="text"
+                  id="error-log-subject"
+                  placeholder="QA, VARC, DILR, or mock analysis"
+                />
+              </label>
+              <label class="field-group">
+                <span>Topic / question</span>
+                <input
+                  type="text"
+                  id="error-log-topic"
+                  placeholder="Example: ratio basics or RC inference"
+                />
+              </label>
+              <label class="field-group field-group-wide">
+                <span>What went wrong</span>
+                <textarea
+                  id="error-log-mistake"
+                  rows="4"
+                  placeholder="Describe the error or wrong assumption."
+                ></textarea>
+              </label>
+              <label class="field-group field-group-wide">
+                <span>Root cause</span>
+                <textarea
+                  id="error-log-root"
+                  rows="4"
+                  placeholder="Why did it happen? Concept gap, speed, careless reading, or strategy. "
+                ></textarea>
+              </label>
+              <label class="field-group field-group-wide">
+                <span>Fix / rule</span>
+                <textarea
+                  id="error-log-fix"
+                  rows="4"
+                  placeholder="Write the rule or correction you will use next time."
+                ></textarea>
+              </label>
+              <label class="field-group">
+                <span>Next review</span>
+                <input type="date" id="error-log-review" />
+              </label>
+              <button type="submit" class="btn btn-primary">
+                Add error log entry
+              </button>
+            </form>
+
+            <div class="log-list-header">
+              <h4>Week entries</h4>
+              <p>
+                Review the selected week's mistakes before the next session.
+              </p>
+            </div>
+            <div id="error-log-summary" class="log-summary"></div>
+            <div id="error-log-list" class="log-list"></div>
+          </div>
+        </section>
       </main>
     </div>
 
