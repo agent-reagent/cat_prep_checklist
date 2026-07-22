@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAT 2026 Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Using Inter font for a clean, Linear/Notion feel -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>CAT 2026</h2>
+        </div>
+
+        <div class="overall-progress">
+          <div class="progress-labels">
+            <span>Overall Progress</span>
+            <span id="overall-percent" class="percent">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="overall-bar" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="stats-mini">
+          <div class="stat-item">
+            <span class="stat-label">Days Left</span>
+            <span id="days-remaining" class="stat-value">129</span>
+          </div>
+        </div>
+
+        <!-- Optional: JS can populate quick-jump links here -->
+        <nav class="week-nav" id="week-nav">
+          <!-- Example: <a href="#week-1">Week 1</a> -->
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Action Bar -->
+        <header class="topbar">
+          <div class="search-filter">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search tasks or topics..."
+            />
+            <select id="filter-select">
+              <option value="all">All Tasks</option>
+              <option value="today">Today</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+            <button id="export-btn" title="Export JSON">📥 Export</button>
+            <label for="import-file" class="btn" title="Import JSON"
+              >📤 Import</label
+            >
+            <input
+              type="file"
+              id="import-file"
+              accept=".json"
+              style="display: none"
+            />
+            <button id="reset-btn" class="btn-danger" title="Reset Progress">
+              Reset
+            </button>
+          </div>
+        </header>
+
+        <!-- Dashboard Overview -->
+        <div class="dashboard-stats">
+          <div class="stat-card highlight">
+            <h3>Today's Progress</h3>
+            <div class="progress-bar-bg">
+              <div id="today-bar" class="progress-bar-fill"></div>
+            </div>
+            <p id="today-text">0 / 0 Complete</p>
+          </div>
+          <div class="stat-card">
+            <h3>Completed Tasks</h3>
+            <p id="completed-total" class="large-stat">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Pending Tasks</h3>
+            <p id="pending-total" class="large-stat">0</p>
+          </div>
+        </div>
+
+        <!-- Calendar Container for JS Injection -->
+        <div id="calendar-container">
+          <!-- script.js will inject the weeks and days here -->
+        </div>
+      </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
